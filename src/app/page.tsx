@@ -1,65 +1,157 @@
+"use client";
+
 import Image from "next/image";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className="min-h-screen text-white bg-linear-to-br from-fuchsia-600 via-pink-500 to-indigo-600">
+
+      {/* ===== Navbar ===== */}
+      <nav className="flex justify-between items-center px-8 py-5 sticky top-0 z-50 
+        backdrop-blur-xl bg-white/10 border-b border-white/20">
+        <h1 className="text-2xl font-extrabold tracking-wide">
+          ✨ Alishba Fatima
+        </h1>
+        <ul className="flex gap-6 font-medium">
+          {["Home", "About", "Services", "Projects", "Contact"].map((item) => (
+            <li key={item}>
+              <a
+                href={`#${item.toLowerCase()}`}
+                className="hover:text-yellow-300 transition"
+              >
+                {item}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      {/* ===== Home ===== */}
+      <section
+        id="home"
+        className="flex flex-col md:flex-row items-center justify-center gap-14 px-8 py-28"
+      >
+        <div className="bg-white/15 backdrop-blur-xl p-8 rounded-3xl shadow-xl max-w-xl">
+          <h2 className="text-4xl md:text-5xl font-extrabold mb-4">
+            Hi, I’m{" "}
+            <span className="text-yellow-300">Alishba Fatima</span>
+          </h2>
+          <p className="text-lg leading-relaxed">
+            I design and build <b>colorful, modern & responsive</b> websites
+            using <b>Next.js, TypeScript</b> and <b>Tailwind CSS</b>.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <Image
+          src="/af.jpg"
+          alt="Profile"
+          width={260}
+          height={260}
+          className="rounded-full border-4 border-yellow-300 shadow-2xl"
+        />
+      </section>
+
+      {/* ===== About ===== */}
+      <section id="about" className="px-8 py-24 bg-black/20">
+        <div className="max-w-5xl mx-auto bg-white/15 backdrop-blur-xl p-10 rounded-3xl shadow-xl">
+          <h2 className="text-4xl font-bold mb-6 text-yellow-300">
+            🌸 About Me
+          </h2>
+          <p className="text-lg leading-relaxed">
+            I am a passionate frontend developer who loves creating beautiful,
+            fast and user-friendly interfaces. My focus is on clean code,
+            smooth UI and eye-catching designs.
+          </p>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* ===== Services ===== */}
+      <section id="services" className="px-8 py-24">
+        <h2 className="text-4xl font-bold text-center mb-14 text-yellow-300">
+          💎 Services
+        </h2>
+
+        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          {[
+            "Frontend Development",
+            "UI / UX Design",
+            "Responsive Websites",
+          ].map((service, i) => (
+            <div
+              key={i}
+              className="bg-white/20 backdrop-blur-xl p-8 rounded-3xl 
+              shadow-xl hover:scale-105 transition"
+            >
+              <h3 className="text-2xl font-semibold mb-3">{service}</h3>
+              <p>
+                Modern and high-quality web solutions using Next.js and Tailwind CSS.
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ===== Projects ===== */}
+      <section id="projects" className="px-8 py-24 bg-black/20">
+        <h2 className="text-4xl font-bold text-center mb-14 text-yellow-300">
+          🚀 Projects
+        </h2>
+
+        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          {[
+            "Personal Portfolio",
+            "Landing Page Design",
+            "Admin Dashboard UI",
+          ].map((project, i) => (
+            <div
+              key={i}
+              className="bg-linear-to-br from-pink-500/40 to-purple-600/40
+              backdrop-blur-xl p-8 rounded-3xl shadow-xl hover:-translate-y-2 transition"
+            >
+              <h3 className="text-2xl font-semibold mb-2">{project}</h3>
+              <p>
+                A stylish and responsive project built with modern frontend tools.
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ===== Contact ===== */}
+      <section id="contact" className="px-8 py-24">
+        <div className="max-w-lg mx-auto bg-white/15 backdrop-blur-xl p-10 rounded-3xl shadow-xl">
+          <h2 className="text-4xl font-bold mb-8 text-yellow-300">
+            💌 Contact Me
+          </h2>
+
+          <form className="space-y-4">
+            <input
+              type="text"
+              placeholder="Your Name"
+              className="w-full p-3 rounded-xl text-black"
+            />
+            <input
+              type="email"
+              placeholder="Your Email"
+              className="w-full p-3 rounded-xl text-black"
+            />
+            <textarea
+              placeholder="Your Message"
+              className="w-full p-3 rounded-xl text-black"
+            />
+            <button className="w-full bg-yellow-400 text-black py-3 rounded-xl 
+              font-semibold hover:bg-yellow-300 transition">
+              Send Message
+            </button>
+          </form>
+        </div>
+      </section>
+
+      {/* ===== Footer ===== */}
+      <footer className="text-center py-6 bg-black/30">
+        <p>© 2026 Alishba Fatima ✨ All Rights Reserved.</p>
+      </footer>
+
+    </main>
   );
 }
